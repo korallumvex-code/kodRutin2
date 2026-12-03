@@ -13,8 +13,12 @@ targets:
     type: application
     platform: iOS
     deploymentTarget: "15.0"
-    sources:
+        sources:
       - path: KodRutin
+        type: group
+        buildPhase: sources
+      - path: KodRutin/index.html
+        buildPhase: resources
     info:
       path: KodRutin/Info.plist
       properties:
