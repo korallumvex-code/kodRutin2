@@ -15,8 +15,8 @@ targets:
     deploymentTarget: "15.0"
         sources:
       - path: KodRutin
-        type: group
-        buildPhase: sources
+        excludes:
+          - "**/*.html"
       - path: KodRutin/index.html
         buildPhase: resources
     info:
