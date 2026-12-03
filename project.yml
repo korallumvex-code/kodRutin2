@@ -1,24 +1,30 @@
+
 name: KodRutin
+
 options:
   bundleIdPrefix: com.kodrutin
   deploymentTarget:
     iOS: "15.0"
+
 settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
+
 targets:
   KodRutin:
     type: application
     platform: iOS
     deploymentTarget: "15.0"
-        sources:
+
+    sources:
       - path: KodRutin
         excludes:
           - "**/*.html"
       - path: KodRutin/index.html
         buildPhase: resources
+
     info:
       path: KodRutin/Info.plist
       properties:
@@ -28,6 +34,7 @@ targets:
           - UIInterfaceOrientationPortrait
         NSLocationWhenInUseUsageDescription: "Hava durumunu bulunduğun yere göre göstermek için konumuna ihtiyaç var."
         ITSAppUsesNonExemptEncryption: false
+
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.kodrutin.app
