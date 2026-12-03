@@ -55,16 +55,22 @@ final class ViewController: UIViewController, WKScriptMessageHandler, WKNavigati
     }
 
     private func loadPage() {
-        guard let url = Bundle.main.url(forResource: "index", withExtension: "html"),
-              var html = try? String(contentsOf: url, encoding: .utf8) else {
-            web.loadHTMLString("<h3 style='font-family:-apple-system;color:#fff'>index.html bulunamadi</h3>", baseURL: nil)
-            return
-        }
-        // Gercek bir sunucu olmadigi icin ikon baglantilarini kaldir.
-        html = html.replacingOccurrences(of: "<link rel=\"icon\" href=\"icon-192.png\">", with: "")
-        html = html.replacingOccurrences(of: "<link rel=\"apple-touch-icon\" href=\"icon-192.png\">", with: "")
-        web.loadHTMLString(html, baseURL: baseURL)
+    guard let url = Bundle.main.url(
+        forResource: "index",
+        withExtension: "html"
+    ) else {
+        web.loadHTMLString(
+            "<h3>index.html bulunamadı</h3>",
+            baseURL: nil
+        )
+        return
     }
+
+    web.loadFileURL(
+        url,
+        allowingReadAccessTo: url.deletingLastPathComponent()
+    )
+}
 
     /// Sayfa yuklenmeden once calisir: window.Android kopru nesnesi, konum koprusu ve yedek veriler.
     private func bootstrapScript() -> String {
